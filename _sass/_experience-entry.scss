@@ -1,0 +1,168 @@
+// Shared engineering/research component; reuse the theme's colors and breakpoint.
+.page__content .experience-entry {
+  margin: 1.5em 0 2em;
+
+  &__layout {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25em;
+  }
+
+  &__body {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+
+    h2 {
+      margin: 0 0 0.6em;
+    }
+
+    h3 {
+      margin: 1em 0 0.5em;
+      font-size: 1em;
+    }
+  }
+
+  &__media {
+    min-width: 0;
+  }
+
+  &__media,
+  &__details-content {
+    img, video, iframe {
+      display: block;
+      max-width: 100%;
+      margin: 0.5em 0;
+    }
+
+    img, video {
+      width: 100%;
+      height: auto;
+    }
+
+    iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+  }
+
+  &__meta {
+    margin: 0 0 0.75em;
+
+    dt {
+      display: inline;
+      margin: 0;
+
+      &::after {
+        content: ": ";
+      }
+    }
+
+    dd {
+      display: inline;
+      margin: 0;
+      font-size: inherit;
+
+      &::after {
+        content: "";
+        display: block;
+        margin-bottom: 0.25em;
+      }
+    }
+  }
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4em;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+
+    li {
+      padding: 0.15em 0.6em;
+      margin: 0;
+      border-radius: $border-radius;
+      background: $lighter-gray;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+  }
+
+  &__details {
+    margin-top: 0.75em;
+
+    summary {
+      cursor: pointer;
+      color: $link-color;
+      width: fit-content;
+
+      &:hover {
+        text-decoration: underline;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $link-color;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  &__details-content {
+    padding-top: 0.75em;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  @include breakpoint($medium) {
+    &__layout {
+      flex-direction: row;
+      align-items: flex-start;
+    }
+
+    &__media {
+      flex: 0 0 36%;
+    }
+  }
+
+  // Early explorations reuse the component, with a smaller visual footprint.
+  &--compact {
+    font-size: 0.9em;
+    margin: 1em 0 1.25em;
+
+    .experience-entry__layout {
+      gap: 0.85em;
+    }
+
+    .experience-entry__body {
+      .experience-entry__title {
+        // Parent text is already 90%; preserve the main title/text ratio.
+        font-size: $type-size-4;
+        margin: 0 0 0.5em;
+      }
+
+      h4 {
+        font-size: 1em;
+        margin: 0.75em 0 0.4em;
+      }
+    }
+
+    .experience-entry__media {
+      width: 100%;
+      max-width: 260px;
+
+      @include breakpoint($medium) {
+        flex-basis: 28%;
+      }
+    }
+
+    .experience-entry__tags {
+      gap: 0.3em;
+
+      li {
+        padding: 0.1em 0.5em;
+      }
+    }
+  }
+}
