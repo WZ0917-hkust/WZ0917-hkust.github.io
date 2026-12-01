@@ -279,6 +279,9 @@ Additional Images / Videos. Add verified content with ### headings here. -->
     <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
       <h3 class="experience-entry__title">Arduino-Based Project</h3>
+      <dl class="experience-entry__meta">
+        <dt>Year</dt><dd>2017</dd>
+      </dl>
       <!-- TODO: Replace the provisional title when the specific name is confirmed.
       Primary-school project; exact year, functionality, awards and images pending.
       <dl class="experience-entry__meta">
