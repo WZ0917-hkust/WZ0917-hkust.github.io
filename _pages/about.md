@@ -249,17 +249,14 @@ Additional Images / Videos. Add verified content with ### headings here. -->
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2022</dd>
       </dl>
-      <!--
-      <dl class="experience-entry__meta">
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
-      </dl>
-      <p>TODO: Project Overview.</p>
-      <h4>Tech Stack</h4>
+      <!-- <p>TODO: Project Overview.</p> -->
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>ESP32</li>
+        <li>C/C++</li>
+        <li>I2C</li>
+        <li>IMU</li>
+        <li>PWM</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
