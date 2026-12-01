@@ -8,6 +8,15 @@
     overflow-wrap: anywhere;
   }
 
+  &__status {
+    display: inline-block;
+    margin-left: 0.6em;
+    font-size: 0.75em;
+    font-weight: normal;
+    color: $gray;
+    vertical-align: middle;
+  }
+
   &__layout {
     display: flex;
     flex-direction: column;

@@ -47,9 +47,9 @@ attributes to details: each disclosure should start closed and remain independen
 -->
 
 <article class="experience-entry">
-  <h2 class="experience-entry__title">RoboMaster Guided Dart</h2>
+  <h2 class="experience-entry__title">RoboMaster Guided Dart <span class="experience-entry__status">Ongoing</span></h2>
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.guided_dart label="RoboMaster Guided Dart images" %}
     <div class="experience-entry__body">
       <!--
       <dl class="experience-entry__meta">
@@ -80,7 +80,7 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 <article class="experience-entry">
   <h2 class="experience-entry__title">RoboMaster 2026 Dart System</h2>
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.rm26_dart label="RoboMaster 2026 Dart System images" %}
     <div class="experience-entry__body">
       <!--
       <dl class="experience-entry__meta">
@@ -179,7 +179,7 @@ Firing control coordinated the friction wheels, ammunition-feed position command
 
 ### Integration and Competition Tuning
 
-I tuned and troubleshot two infantry robots during the season, supporting their use in RM25UL and RM25UC. This included checking aiming and firing behavior on hardware and addressing faults found during testing.
+I conducted on-robot testing, tuning, and debugging for two infantry robots used in RM25UL and RM25UC. This included testing aiming, firing, and chassis behavior, locating faults, and fixing issues found during integration. I worked with the vision, hardware, and mechanical teams on joint testing and independently diagnosed and repaired minor hardware faults during competition preparation.
 
 At the system level, the chassis firmware handled steering and wheel commands, power limits, feeding, and operator status displays. Feed-motor control used cascaded PID with jam detection and a small reverse action for recovery. 
 
@@ -340,7 +340,7 @@ Software developed in Arduino IDE monitored obstacle distance and triggered the 
 # 🔬 Research Experience {#research-experience}
 
 <article class="experience-entry">
-  <h2 class="experience-entry__title">LLM-Driven Multimodal Closed-Loop Screw Assembly and Fault Recovery with a Six-Axis Robot Arm</h2>
+  <h2 class="experience-entry__title">LLM-Driven Multimodal Closed-Loop Screw Assembly and Fault Recovery with a Six-Axis Robot Arm <span class="experience-entry__status">Ongoing</span></h2>
   <div class="experience-entry__layout">
     <!-- Research Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
