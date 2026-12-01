@@ -1,0 +1,30 @@
+{% comment %}
+Usage inside experience-entry__layout, before experience-entry__body:
+{% include image-carousel.html images=site.data.project_images.drone label="Drone project images" %}
+The image list accepts src, alt, and optional full (larger lightbox image).
+Omit the list or leave it empty to render no media column.
+{% endcomment %}
+{% if include.images and include.images.size > 0 %}
+<div class="experience-entry__media">
+  <div class="project-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="{{ include.label | default: 'Project images' | escape }}">
+    <div class="project-carousel__viewport">
+      {% for photo in include.images %}
+      <button class="project-carousel__slide" type="button" data-carousel-slide data-full="{{ photo.full | default: photo.src | relative_url | escape }}" aria-label="Open image {{ forloop.index }} of {{ include.images.size }}: {{ photo.alt | escape }}" aria-haspopup="dialog"{% unless forloop.first %} hidden{% endunless %}>
+        <img src="{{ photo.src | relative_url | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" draggable="false">
+      </button>
+      {% endfor %}
+      {% if include.images.size > 1 %}
+      <button class="project-carousel__arrow project-carousel__arrow--previous" type="button" data-carousel-previous aria-label="Previous image" hidden>&#8249;</button>
+      <button class="project-carousel__arrow project-carousel__arrow--next" type="button" data-carousel-next aria-label="Next image" hidden>&#8250;</button>
+      <div class="project-carousel__dots" role="group" aria-label="Choose an image" hidden>
+        {% for photo in include.images %}
+        <button class="project-carousel__dot" type="button" data-carousel-dot aria-label="Show image {{ forloop.index }}: {{ photo.alt | escape }}" aria-current="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <span class="project-carousel__status" aria-live="polite" aria-atomic="true" data-carousel-status>Image 1 of {{ include.images.size }}</span>
+    <noscript><p>Enable JavaScript to switch images and open the large preview.</p></noscript>
+  </div>
+</div>
+{% endif %}

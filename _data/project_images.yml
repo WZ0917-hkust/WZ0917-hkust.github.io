@@ -1,0 +1,31 @@
+# Add/reorder images here; paths are relative to the site root.
+# Optional full: path can point to a separate larger lightbox image.
+drone:
+  - src: /images/projects/drone/battery-replacement.jpg
+    alt: Battery replacement mechanism during a bench test
+  - src: /images/projects/drone/mechanical-designs.jpg
+    alt: CAD models of the docking station (left) and landing alignment anchor (right)
+  - src: /images/projects/drone/football-detection.jpg
+    alt: Football detected in an aerial image using YOLOv8
+  - src: /images/projects/drone/docking-station-detection.jpg
+    alt: Detection of docking station features for visual landing alignment
+  - src: /images/projects/drone/landing-alignment-flowchart.png
+    alt: Staged descent and visual alignment flowchart with the docking features and drone marker
+
+jumping_robot:
+  - src: /images/projects/jumping-robot/side-view.jpg
+    alt: Side view of the spring-powered jumping robot
+  - src: /images/projects/jumping-robot/front-view.jpg
+    alt: Front view showing the jumping robot's sensors and electronics
+  - src: /images/projects/jumping-robot/electronics-view.jpg
+    alt: Rear view of the jumping robot's controller and wiring
+
+rm25_infantry:
+  - src: /images/projects/rm25-infantry/swerve-robots.jpg
+    alt: Two swerve-drive infantry robots at the competition venue
+  - src: /images/projects/rm25-infantry/infantry-on-stage.jpg
+    alt: Infantry robot with illuminated armor panels on stage
+  - src: /images/projects/rm25-infantry/mecanum-front-view.jpg
+    alt: Front view of a mecanum-wheel infantry robot at the competition venue
+  - src: /images/projects/rm25-infantry/mecanum-side-view.jpg
+    alt: Side view of the mecanum-wheel infantry robot and its gimbal

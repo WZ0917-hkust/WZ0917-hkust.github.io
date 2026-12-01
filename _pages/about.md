@@ -3,6 +3,7 @@ permalink: /
 title: ""
 excerpt: ""
 author_profile: true
+image_carousels: true
 redirect_from: 
   - /about/
   - /about.html
@@ -139,30 +140,44 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 
 <article class="experience-entry">
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.rm25_infantry label="RoboMaster 2025 Infantry Robot images" %}
     <div class="experience-entry__body">
       <h2>RoboMaster 2025 Infantry Robot</h2>
-      <!--
       <dl class="experience-entry__meta">
-        <dt>Duration</dt><dd>TODO</dd>
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
+        <dt>Year</dt><dd>2025</dd>
+        <dt>Team</dt><dd>HKUST RoboMaster Team ENTERPRIZE</dd>
+        <dt>My Role</dt><dd>Gimbal Embedded Development and Robot Tuning</dd>
       </dl>
-      <p>TODO: Project Overview.</p>
+      <p>During the 2025 RoboMaster season, I worked on embedded control and tuning for two HKUST ENTERPRIZE infantry robots: one competed in the University League (RM25UL), and the other in the University Championship (RM25UC). My main development responsibility was the gimbal firmware, covering aiming control, firing coordination, and integration with the onboard vision computer. I also worked on robot tuning and troubleshooting, and maintained and extended the team's existing chassis power-control system (see <a href="#power-control-system">below</a>). This work involved translating operator and vision commands into coordinated robot behavior, testing the system on hardware, and resolving faults during preparation for competition.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>STM32G473</li>
+        <li>FreeRTOS</li>
+        <li>PID Control</li>
+        <li>FDCAN</li>
+        <li>Modbus / RS-485</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+### Platform and Embedded Architecture
+
+The swerve-drive infantry robot used independent suspension, central ammunition feeding, and a two-axis gimbal. Two STM32G473 controllers ran FreeRTOS, separating gimbal and chassis tasks. They exchanged the same messages over RS-485/Modbus and FDCAN at 1 kHz, providing redundant communication paths. Drawing on TCP's handshake and acknowledgment mechanisms, I designed a flag-based protocol for one-shot commands. The receiver held its acknowledgment until the sender confirmed it, allowing the exchange to tolerate packet loss while preventing missed or duplicate command execution.
+
+### Gimbal and Firing Control
+
+My main responsibility was gimbal embedded development. The firmware combined remote-control and referee video-link inputs, then selected manual or vision-generated aiming commands. PID control, friction compensation, and pitch-axis gravity compensation produced the motor commands. Persistent stalls triggered a brief reverse movement to help recover.
+
+Firing control coordinated the friction wheels, ammunition-feed position commands, vision fire requests, and the available heat budget. Here, heat is a virtual barrel-heat value tracked by the referee system and constrained by competition rules. After testing revealed occasional heat-estimation errors, I revised the logic to use referee-system shot feedback and added handling for missing packets to improve reliability and keep firing within the heat limit.
+
+### Integration and Competition Tuning
+
+I tuned and troubleshot two infantry robots during the season, supporting their use in RM25UL and RM25UC. This included checking aiming and firing behavior on hardware and addressing faults found during testing.
+
+At the system level, the chassis firmware handled steering and wheel commands, power limits, feeding, and operator status displays. Feed-motor control used cascaded PID with jam detection and a small reverse action for recovery. 
 
 </div>
   </details>
@@ -170,31 +185,40 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 
 <article class="experience-entry">
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    <!-- Project images can be added here when available. -->
     <div class="experience-entry__body">
-      <h2>RoboMaster Power Control System</h2>
-      <!-- Based on previous generations of code -->
-      <!--
+      <h2 id="power-control-system">RoboMaster Power Control System</h2>
       <dl class="experience-entry__meta">
-        <dt>Duration</dt><dd>TODO</dd>
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
+        <dt>Year</dt><dd>2025</dd>
+        <dt>Team</dt><dd>HKUST RoboMaster Team ENTERPRIZE</dd>
+        <dt>My Role</dt><dd>Power Control Development and Maintenance</dd>
       </dl>
-      <p>TODO: Project Overview.</p>
+      <p>Building on the team's RM2024 power-control module, I adapted and extended the system for the 2025 season while taking responsibility for its ongoing maintenance. The work covered shared support for different chassis and motor types, updated model fitting, and a supercapacitor-only operating mode. I also maintained the working knowledge needed to diagnose and repair faults within the current team, reducing reliance on the original developers for competition support.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>OOP</li>
+        <li>Modeling</li>
+        <li>RLS</li>
+        <li>Power Allocation</li>
+        <li>Energy Management</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+### Development on the RM2024 Foundation
+
+The inherited implementation used motor power estimation, recursive least squares (RLS), power allocation, and an energy feedback loop. My 2025 work unified the separate chassis-specific implementations around a shared manager and motor groups using an object-oriented design. Each group stored its own motor model and allocation logic, allowing different motor types to be handled separately.
+
+I revised the power model and adapted RLS to fit multiple groups. I also added a supercapacitor-only mode for the season's wireless charging setup. Regenerative braking was investigated and an API was prepared, but it was not enabled in competition.
+
+### Maintenance and Team Support
+
+Alongside development, I maintained and updated the module so faults could be diagnosed and repaired by the current team without depending on the original developers returning to troubleshoot.
+
+[Original RM2024 implementation by HKUST ENTERPRIZE](https://github.com/hkustenterprize/RM2024-PowerModule)
 
 </div>
   </details>
@@ -210,32 +234,33 @@ copy the existing details block as needed. Dates below are confirmed years.
 
 <article class="experience-entry experience-entry--compact">
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.drone label="Drone Visual Tracking and Automated Battery Replacement images" %}
     <div class="experience-entry__body">
       <h3 class="experience-entry__title">Drone Visual Tracking and Automated Battery Replacement</h3>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2023</dd>
       </dl>
-      <!--
-      <dl class="experience-entry__meta">
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
-      </dl>
-      <p>TODO: Project Overview.</p>
-      <h4>Tech Stack</h4>
+      <p>In this high-school team project, we explored a drone system intended to film an entire football match. YOLOv8 visual tracking and PID control directed the camera toward the ball. To extend operation beyond a single battery's flight time, we designed an automated station where the drone could land, exchange batteries, and resume filming. We bench-tested the ESP32-controlled replacement mechanism, but video latency and unstable landing remained obstacles to reliable operation.</p>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>YOLOv8</li>
+        <li>Python</li>
+        <li>ESP32</li>
+        <li>PID Control</li>
+        <li>3D Printing</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+#### Vision and Control
+
+Two YOLOv8 models supported different stages of the filming cycle: tracking the football in flight and detecting the battery replacement station during landing. A computer processed the video feed from a DJI Spark, while an ESP32 relayed serial commands as Bluetooth keyboard inputs to an Android emulator. PID control adjusted the camera direction and landing alignment.
+
+#### Docking and Battery Replacement
+
+To support repeated flights throughout a match, the custom station used 3D-printed parts, a linear rail, and a stepper motor to remove and insert batteries. Bench tests covered battery handling and restarting the drone. Video latency and ground turbulence made precise landing unreliable. A mechanical alignment anchor and an additional camera were added and tested, but the revised landing approach was not yet stable.
 
 </div>
   </details>
@@ -243,18 +268,20 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 
 <article class="experience-entry experience-entry--compact">
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.jumping_robot label="Autonomous Jumping Robot images" %}
     <div class="experience-entry__body">
       <h3 class="experience-entry__title">Autonomous Jumping Robot</h3>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2022</dd>
       </dl>
-      <!-- <p>TODO: Project Overview.</p> -->
+      <p>Working with a team, I explored autonomous obstacle jumping using a spring-powered robot platform. An ESP32-C3 used ToF distance sensing to trigger jumps and gyroscope feedback with PID control to correct the driving direction. The project gave me early experience in embedded programming, sensor integration, and assembling custom 3D-printed parts.</p>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
         <li>ESP32</li>
         <li>C/C++</li>
         <li>I2C</li>
         <li>IMU</li>
+        <li>ToF Sensing</li>
+        <li>PID Control</li>
         <li>PWM</li>
       </ul>
     </div>
@@ -263,9 +290,13 @@ Additional Images / Videos. Add verified content with ### headings here. -->
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+#### Hardware and Mechanical Design
+
+The robot combined a spring-powered jumping platform with a XIAO ESP32-C3, VL53L0X ToF sensors, and an MPU9250 IMU. Custom connectors were modeled in SolidWorks and 3D-printed, with carbon-fiber plates used in the assembly.
+
+#### Embedded Control
+
+Software developed in Arduino IDE monitored obstacle distance and triggered the jumping sequence. Gyroscope measurements provided heading feedback for PID correction, while PWM signals controlled the motor drivers. Testing also exposed unstable gyroscope readings during sustained acceleration, leading to a drive-and-brake sequence. The work focused on integrating sensing, embedded control, and the jumping mechanism into an autonomous prototype.
 
 </div>
   </details>

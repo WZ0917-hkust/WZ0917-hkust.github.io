@@ -1,4 +1,7 @@
 <script src="assets/js/main.min.js"></script>
+{% if page.image_carousels %}
+<script src="{{ '/assets/js/image-carousel.js' | relative_url }}" defer></script>
+{% endif %}
 
 {% include analytics.html %}
 {% include fetch_google_scholar_stats.html %}
