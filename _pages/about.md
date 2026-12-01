@@ -36,6 +36,7 @@ I am open to research opportunities and collaborations in robotics. Feel free to
 
 <!--
 Copy an entire experience-entry article to add a project. Fill only verified content.
+Keep the experience-entry__title directly inside the article, above the media/body layout.
 Optional media: insert a div.experience-entry__media before the body, containing
 an img (static image or GIF), video with controls, or iframe with a title.
 Use a real media URL and descriptive alt text; omit the media div when unavailable.
@@ -46,10 +47,10 @@ attributes to details: each disclosure should start closed and remain independen
 -->
 
 <article class="experience-entry">
+  <h2 class="experience-entry__title">RoboMaster Guided Dart</h2>
   <div class="experience-entry__layout">
     <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
-      <h2>RoboMaster Guided Dart</h2>
       <!--
       <dl class="experience-entry__meta">
         <dt>Duration</dt><dd>TODO</dd>
@@ -77,10 +78,10 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 </article>
 
 <article class="experience-entry">
+  <h2 class="experience-entry__title">RoboMaster 2026 Dart System</h2>
   <div class="experience-entry__layout">
     <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
-      <h2>RoboMaster 2026 Dart System</h2>
       <!--
       <dl class="experience-entry__meta">
         <dt>Duration</dt><dd>TODO</dd>
@@ -108,10 +109,10 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 </article>
 
 <article class="experience-entry">
+  <h2 class="experience-entry__title">RoboMaster 2026 Custom Client</h2>
   <div class="experience-entry__layout">
     <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
-      <h2>RoboMaster 2026 Custom Client</h2>
       <!--
       <dl class="experience-entry__meta">
         <dt>Duration</dt><dd>TODO</dd>
@@ -139,10 +140,10 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 </article>
 
 <article class="experience-entry">
+  <h2 class="experience-entry__title">RoboMaster 2025 Infantry Robot</h2>
   <div class="experience-entry__layout">
     {% include image-carousel.html images=site.data.project_images.rm25_infantry label="RoboMaster 2025 Infantry Robot images" %}
     <div class="experience-entry__body">
-      <h2>RoboMaster 2025 Infantry Robot</h2>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2025</dd>
         <dt>Team</dt><dd>HKUST RoboMaster Team ENTERPRIZE</dd>
@@ -151,11 +152,14 @@ Additional Images / Videos. Add verified content with ### headings here. -->
       <p>During the 2025 RoboMaster season, I worked on embedded control and tuning for two HKUST ENTERPRIZE infantry robots: one competed in the University League (RM25UL), and the other in the University Championship (RM25UC). My main development responsibility was the gimbal firmware, covering aiming control, firing coordination, and integration with the onboard vision computer. I also worked on robot tuning and troubleshooting, and maintained and extended the team's existing chassis power-control system (see <a href="#power-control-system">below</a>). This work involved translating operator and vision commands into coordinated robot behavior, testing the system on hardware, and resolving faults during preparation for competition.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>STM32G473</li>
+        <li>STM32G4</li>
         <li>FreeRTOS</li>
-        <li>PID Control</li>
-        <li>FDCAN</li>
-        <li>Modbus / RS-485</li>
+        <li>PID</li>
+        <li>Cascaded PID</li>
+        <li>CAN/FDCAN</li>
+        <li>UART</li>
+        <li>IMU Fusion</li>
+        <li>FSM</li>
       </ul>
     </div>
   </div>
@@ -184,10 +188,10 @@ At the system level, the chassis firmware handled steering and wheel commands, p
 </article>
 
 <article class="experience-entry">
+  <h2 class="experience-entry__title" id="power-control-system">RoboMaster Power Control System</h2>
   <div class="experience-entry__layout">
     <!-- Project images can be added here when available. -->
     <div class="experience-entry__body">
-      <h2 id="power-control-system">RoboMaster Power Control System</h2>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2025</dd>
         <dt>Team</dt><dd>HKUST RoboMaster Team ENTERPRIZE</dd>
@@ -233,10 +237,10 @@ copy the existing details block as needed. Dates below are confirmed years.
 -->
 
 <article class="experience-entry experience-entry--compact">
+  <h3 class="experience-entry__title">Drone Visual Tracking and Automated Battery Replacement</h3>
   <div class="experience-entry__layout">
     {% include image-carousel.html images=site.data.project_images.drone label="Drone Visual Tracking and Automated Battery Replacement images" %}
     <div class="experience-entry__body">
-      <h3 class="experience-entry__title">Drone Visual Tracking and Automated Battery Replacement</h3>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2023</dd>
       </dl>
@@ -267,10 +271,10 @@ To support repeated flights throughout a match, the custom station used 3D-print
 </article>
 
 <article class="experience-entry experience-entry--compact">
+  <h3 class="experience-entry__title">Autonomous Jumping Robot</h3>
   <div class="experience-entry__layout">
     {% include image-carousel.html images=site.data.project_images.jumping_robot label="Autonomous Jumping Robot images" %}
     <div class="experience-entry__body">
-      <h3 class="experience-entry__title">Autonomous Jumping Robot</h3>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2022</dd>
       </dl>
@@ -303,10 +307,10 @@ Software developed in Arduino IDE monitored obstacle distance and triggered the 
 </article>
 
 <article class="experience-entry experience-entry--compact">
+  <h3 class="experience-entry__title">Arduino-Based Project</h3>
   <div class="experience-entry__layout">
     <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
-      <h3 class="experience-entry__title">Arduino-Based Project</h3>
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2017</dd>
       </dl>
@@ -336,10 +340,10 @@ Software developed in Arduino IDE monitored obstacle distance and triggered the 
 # 🔬 Research Experience {#research-experience}
 
 <article class="experience-entry">
+  <h2 class="experience-entry__title">LLM-Driven Multimodal Closed-Loop Screw Assembly and Fault Recovery with a Six-Axis Robot Arm</h2>
   <div class="experience-entry__layout">
     <!-- Research Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
-      <h2>LLM-Driven Multimodal Closed-Loop Screw Assembly and Fault Recovery with a Six-Axis Robot Arm</h2>
       <dl class="experience-entry__meta">
         <dt>Duration</dt><dd>Sep 2026 – Present</dd>
         <dt>Institution</dt><dd>HKUST</dd>
