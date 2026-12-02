@@ -1,0 +1,62 @@
+# Each collection has independent thumbnail/full-image lists.
+astronomy:
+  - src: /images/photography/thumbs/meteor-sky.jpg
+    full: /images/photography/full/meteor-sky.jpg
+    alt: People beneath a starry sky with meteor streaks
+    width: 399
+    height: 600
+  - src: /images/photography/thumbs/milky-way-panorama.jpg
+    full: /images/photography/full/milky-way-panorama.jpg
+    alt: Wide-angle view of the Milky Way
+    width: 600
+    height: 399
+  - src: /images/photography/thumbs/star-trails.jpg
+    full: /images/photography/full/star-trails.jpg
+    alt: Star trails across the night sky
+    width: 600
+    height: 399
+  - src: /images/photography/thumbs/star-field.jpg
+    full: /images/photography/full/star-field.jpg
+    alt: A field of stars in the night sky
+    width: 600
+    height: 600
+  - src: /images/photography/thumbs/milky-way.jpg
+    full: /images/photography/full/milky-way.jpg
+    alt: The Milky Way across a dark sky
+    width: 600
+    height: 600
+  - src: /images/photography/thumbs/night-sky.jpg
+    full: /images/photography/full/night-sky.jpg
+    alt: Wide-angle photograph of the night sky
+    width: 600
+    height: 399
+
+scenery:
+  - src: /images/photography/thumbs/fireworks.jpg
+    full: /images/photography/full/fireworks.jpg
+    alt: Fireworks above a waterfront crowd
+    width: 600
+    height: 400
+  - src: /images/photography/thumbs/lighthouse.jpg
+    full: /images/photography/full/lighthouse.jpg
+    alt: A lighthouse beside the sea at dusk
+    width: 600
+    height: 405
+
+  - src: /images/photography/thumbs/mountain-town.jpg
+    full: /images/photography/full/mountain-town.jpg
+    alt: Sunlit mountain peaks above a town
+    width: 600
+    height: 400
+
+robomaster:
+  - src: /images/photography/thumbs/robot-lights-portrait.jpg
+    full: /images/photography/full/robot-lights-portrait.jpg
+    alt: Robot illuminated by red and blue lights
+    width: 399
+    height: 600
+  - src: /images/photography/thumbs/robot-lights.jpg
+    full: /images/photography/full/robot-lights.jpg
+    alt: Robots illuminated on the competition floor
+    width: 600
+    height: 399

@@ -1,0 +1,28 @@
+<div class="photo-albums" data-photo-albums>
+  {% for collection in site.data.photography %}
+  {% assign key = collection[0] %}
+  {% assign photos = collection[1] %}
+  {% case key %}
+    {% when 'astronomy' %}{% assign label = 'Astronomy' %}
+    {% when 'scenery' %}{% assign label = 'Scenery' %}
+    {% when 'robomaster' %}{% assign label = 'RoboMaster' %}
+  {% endcase %}
+  <button class="photo-albums__cover" type="button" data-album-toggle aria-expanded="false" aria-controls="photo-album-{{ key }}">
+    <span class="photo-albums__stack" aria-hidden="true">
+      {% for photo in photos limit: 3 %}
+      <img src="{{ photo.src | relative_url | escape }}" alt="" loading="lazy" decoding="async">
+      {% endfor %}
+    </span>
+    <span class="photo-albums__title">{{ label }}</span>
+    <span class="photo-albums__count">{{ photos.size }} photos</span>
+  </button>
+  {% endfor %}
+
+  {% for collection in site.data.photography %}
+  {% assign key = collection[0] %}
+  {% assign photos = collection[1] %}
+  <section class="photo-albums__panel" id="photo-album-{{ collection[0] }}" hidden>
+    {% include photo-gallery.html images=photos label=key %}
+  </section>
+  {% endfor %}
+</div>
