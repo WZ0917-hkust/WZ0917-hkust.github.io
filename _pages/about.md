@@ -337,6 +337,10 @@ The payload combined an SDS011 particulate sensor, a u-blox NEO-6M GPS module, a
 
 Each sensor worked individually, but integrating the programs exposed the Arduino UNO's memory constraints. With guidance, I optimized the program so the modules could work together. Flight tests collected measurements at different heights, with SD logging retaining data beyond the wireless link's range.
 
+#### Field Measurements
+
+Flight measurements in October–December 2016 covered heights of 0–30 m. Several sessions showed an overall decrease in PM2.5 readings with height, while others had flatter profiles or local peaks. These exploratory profiles captured conditions during the test sessions and provided a practical demonstration of collecting measurements across different heights and times.
+
 </div>
   </details>
 </article>
