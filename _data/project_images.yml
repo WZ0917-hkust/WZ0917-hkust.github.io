@@ -1,5 +1,11 @@
 # Add/reorder images here; paths are relative to the site root.
 # Optional full: path can point to a separate larger lightbox image.
+pm25_2017:
+  - src: /images/projects/pm25-2017/payload-wiring.jpg
+    alt: Arduino UNO and sensor wiring for the PM2.5 collection payload
+  - src: /images/projects/pm25-2017/drone-assembly.jpg
+    alt: PM2.5 collection payload mounted on the DJI Matrice 100
+
 guided_dart:
   - src: /images/projects/guided-dart/mechanical-design.jpg
     alt: Guided dart prototype (left) and mechanical CAD model (right)

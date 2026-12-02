@@ -307,34 +307,38 @@ Software developed in Arduino IDE monitored obstacle distance and triggered the 
 </article>
 
 <article class="experience-entry experience-entry--compact">
-  <h3 class="experience-entry__title">Arduino-Based Project</h3>
+  <h3 class="experience-entry__title">Drone-Based PM2.5 Monitoring System</h3>
   <div class="experience-entry__layout">
-    <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.pm25_2017 label="Drone-Based PM2.5 Monitoring System images" %}
     <div class="experience-entry__body">
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2017</dd>
       </dl>
-      <!-- TODO: Replace the provisional title when the specific name is confirmed.
-      Primary-school project; exact year, functionality, awards and images pending.
-      <dl class="experience-entry__meta">
-        <dt>Year</dt><dd>TODO</dd>
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
-      </dl>
-      -->
-      <p>This was one of my earliest explorations of embedded systems during primary school. Using Arduino and existing libraries, I experimented with serial communication, GPS modules, and SD card data logging. I also encountered the memory limitations of microcontrollers for the first time.</p>
+      <p>This was one of my earliest explorations of embedded systems during primary school. Motivated by Beijing's severe smog at the time, I built an Arduino UNO-based drone payload to measure PM2.5 concentrations at different heights, alongside temperature and GPS data. Measurements were logged to an SD card and transmitted wirelessly to a computer. Using existing libraries, I learned to connect and debug multiple sensors and encountered microcontroller memory limits when combining their programs.</p>
       <h4>Tech Stack</h4>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>Arduino</li>
+        <li>Arduino UNO</li>
         <li>C/C++</li>
-        <li>UART</li>
         <li>GPS</li>
         <li>SD Card</li>
-        <li>Microcontroller Memory Constraints</li>
+        <li>ZigBee</li>
       </ul>
     </div>
   </div>
-  <!-- Technical Details is optional; add a details block when content is ready. -->
+  <details class="experience-entry__details">
+    <summary>Technical Details</summary>
+<div class="experience-entry__details-content" markdown="1">
+
+#### Hardware and Data Collection
+
+The payload combined an SDS011 particulate sensor, a u-blox NEO-6M GPS module, and an MS5611 pressure and temperature sensor on a DJI Matrice 100. UART and I2C handled sensor communication; SPI connected the SD card. ZigBee provided a wireless serial link to a LabVIEW interface for viewing measurements and selecting sampling modes.
+
+#### Integration and Testing
+
+Each sensor worked individually, but integrating the programs exposed the Arduino UNO's memory constraints. With guidance, I optimized the program so the modules could work together. Flight tests collected measurements at different heights, with SD logging retaining data beyond the wireless link's range.
+
+</div>
+  </details>
 </article>
 
 # 🔬 Research Experience {#research-experience}
