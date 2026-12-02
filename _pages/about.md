@@ -51,27 +51,65 @@ attributes to details: each disclosure should start closed and remain independen
   <div class="experience-entry__layout">
     {% include image-carousel.html images=site.data.project_images.guided_dart label="RoboMaster Guided Dart images" %}
     <div class="experience-entry__body">
-      <!--
       <dl class="experience-entry__meta">
-        <dt>Duration</dt><dd>TODO</dd>
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
+        <dt>Year</dt><dd>2026</dd>
+        <dt>My Role</dt><dd>Hardware, Embedded Software, and Vision Development</dd>
       </dl>
-      <p>TODO: Project Overview.</p>
+      <p>I am developing a guided-dart prototype for future RoboMaster seasons. My work spans mechanical design, custom electronics, onboard vision, attitude estimation, and flight-data logging. I moved vision processing from an STM32H7-based design to an RV1106 while retaining a dedicated STM32G4 controller for real-time sensing and actuation. The project also includes aerodynamic modeling and controller training in simulation. Onboard deployment and flight validation of the guidance controller remain future work.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>STM32G4/H7</li>
+        <li>RV1106</li>
+        <li>State Estimation</li>
+        <li>Data Logging</li>
+        <li>SEGGER RTT</li>
+        <li>Embedded Linux</li>
+        <li>Hardware-Accelerated Vision</li>
+        <li>KiCad</li>
+        <li>Power Management</li>
+        <li>PCB Design</li>
+        <li>Soldering</li>
+        <li>OpenFOAM</li>
+        <li>SolidWorks</li>
+        <li>Mechanical Design</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+### Camera Driver and Vision Development
+
+I developed the SC035HGS Linux camera driver and modified the RV1106 device tree to enable high-frame-rate capture on a custom board designed to fit inside the dart. This involved configuring camera registers and adjusting the color response. I separated capture, target detection, and recording into concurrent threads and used double buffers to provide recent frames to the processing threads.
+
+I built the target detector using hardware-accelerated image operators and corrected a threshold-output issue that produced spurious connected components. In tests, the pipeline supported high-frame-rate video recording with target detection taking approximately 15 ms per frame.
+
+### Mechanical and Hardware Development
+
+I designed and built two versions of the airframe. The first was printed entirely in TPU, with cords linking the servos to the control surfaces. Its fins were prone to detaching, and the linkages made disassembly difficult. For the second version, I connected the servos directly to the control surfaces and reinforced the structure using TPU, carbon-fiber plates, and CNC-machined aluminum parts. I designed this version to withstand impacts while remaining easy to disassemble and repair. The prototype and CAD model shown here are the second version.
+
+I iterated on the PCB design across three generations. I revised the power supplies and switching circuitry to control each power domain independently, allowing unused subsystems to be powered off to reduce standby consumption and support safe operation. I also revised the IMU selection, replaced serial-controlled servos with PWM servos, and tested and debugged the new boards.
+
+### Real-Time Sensing and Actuator Control
+
+I implemented interrupt-driven IMU sampling at 7.68 kHz and read the IMU's acquisition timestamps. I used these timestamps when integrating angular rate to keep attitude estimation aligned with sample timing. On the STM32G4, I ran an error-state Kalman filter for attitude estimation at 960 Hz, separating the acquisition and estimation rates to fit the controller's processing budget. I also tested the existing FusionAHRS implementation and found that it performed well.
+
+I implemented acceleration-based launch detection and connected it to a logger that the user could arm before launch. Recording then began automatically at launch, providing a consistent starting point for analyzing flight motion and servo commands.
+
+I implemented button-controlled startup and shutdown through the power-latching circuit, along with battery-level indication and automatic low-battery shutdown. I drove the WS2812 status LEDs using circular DMA to offload waveform generation. I profiled CPU usage with attitude estimation and flash logging active under FreeRTOS to assess their combined processing load.
+
+### Flight Logging and Reconstruction
+
+I developed a binary NOR flash logger for IMU samples, servo commands, and quaternion estimates. I encoded timestamped records into a circular buffer and used a dedicated 10 Hz task to pack them into CRC16-protected frames and write them to flash in page-sized chunks. This separated frequent data collection from batched storage operations. I also designed sector headers to identify recording sessions and track erase counts, allowing individual flights to be located and retrieved.
+
+I wrote tools to retrieve logs via SEGGER RTT over a J-Link debug connection. The firmware enables read-only, memory-mapped access to the QSPI flash while a host heartbeat is present, then returns to normal operation when the host disconnects. On the desktop, I implemented log parsing, integrity checks, and flight reconstruction so I could compare the reconstructed motion with video and examine attitude estimates alongside servo commands.
+
+### Aerodynamic Modeling and Flight Control
+
+I conducted CFD simulations using OpenFOAM and explored data-driven approaches to nonlinear aerodynamic modeling, including polynomial regression and Gaussian process regression (GPR). My work also included six-degree-of-freedom (6-DoF) flight dynamics simulation, differentiable physics, and GPU-accelerated computation.
+
+I used simulation-based experiments to investigate classical control, imitation learning, reinforcement learning, and neural network architectures. I used AI-assisted programming throughout development and experimentation. I completed multiple rounds of controller training and evaluation in simulation. Onboard deployment and flight validation of the guidance controller are still pending.
 
 </div>
   </details>
@@ -82,27 +120,47 @@ Additional Images / Videos. Add verified content with ### headings here. -->
   <div class="experience-entry__layout">
     {% include image-carousel.html images=site.data.project_images.rm26_dart label="RoboMaster 2026 Dart System images" %}
     <div class="experience-entry__body">
-      <!--
       <dl class="experience-entry__meta">
-        <dt>Duration</dt><dd>TODO</dd>
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
+        <dt>Year</dt><dd>2026</dd>
+        <dt>My Role</dt><dd>Project Lead and Developer (Embedded Software and Vision)</dd>
       </dl>
-      <p>TODO: Project Overview.</p>
+      <p>I was responsible for embedded software and vision integration on a spring-powered dart launcher developed for the 2026 RoboMaster season. I built the FreeRTOS firmware to coordinate loading, spring tensioning, aiming, and firing, alongside calibration and per-dart parameter storage. On the vision side, I adapted the team's existing detection pipeline and developed interfaces for adjusting parameters and recording system states. Repeated field tests involved close collaboration with the mechanical team to diagnose feeding problems, launch attitude, and spring hysteresis.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>STM32G4</li>
+        <li>FreeRTOS</li>
+        <li>FSM</li>
+        <li>PID and Cascaded PID</li>
+        <li>OpenCV</li>
+        <li>Precision Control</li>
+        <li>Spring-Loaded Mechanisms</li>
+        <li>Launch Repeatability Optimization</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+### Firmware and Calibration
+
+I developed the launcher firmware on the team's existing Core codebase under FreeRTOS. I wrote device-control and sensor-acquisition code and implemented state machines for normal operation and calibration. These coordinate automatic dart loading, spring tensioning, and firing.
+
+I implemented a 13-point calibration routine to relate lead-screw displacement to spring force. Building on the previous season's code, I extended the per-dart tuning and parameter storage logic to convert adjustments to the desired impact point into actuator position targets and aiming offsets. I retained the previous season's implementation of duplicate flash copies and an integrity check to reduce the risk of losing settings during interrupted writes.
+
+### Vision and Operator Tools
+
+I adapted the previous season's target detection code and connected its output to yaw control. I developed an interface for monitoring launcher states and adjusting per-dart parameters, and added subsystem logging to support analysis after each test.
+
+### Launch Testing and Debugging
+
+I carried out repeated outdoor launch tests and investigated problems involving both firmware and mechanical behavior. I serialized servo commands through FreeRTOS queues, filtered noisy force readings using lead-screw position, and applied a tracking differentiator to smooth velocity feedback.
+
+During force control, the controller repeatedly stretched and relaxed the springs to reach the target force. Spring hysteresis caused large force fluctuations during these adjustments and sometimes prevented firing. I revised the sequence to use calibration data collected while relaxing the springs and to control lead-screw position.
+
+I also worked with the mechanical team on loading guides and tail support, using field observations to investigate feeding failures, nose-down departures, and roll after launch. These changes improved feeding reliability and launch accuracy.
+
+At the end of the season, I also wrote technical documentation for the dart system.
 
 </div>
   </details>
@@ -113,27 +171,40 @@ Additional Images / Videos. Add verified content with ### headings here. -->
   <div class="experience-entry__layout">
     <!-- Project Image / GIF / Video: add optional experience-entry__media here. -->
     <div class="experience-entry__body">
-      <!--
       <dl class="experience-entry__meta">
-        <dt>Duration</dt><dd>TODO</dd>
-        <dt>Organization / Team</dt><dd>TODO</dd>
-        <dt>My Role</dt><dd>TODO</dd>
+        <dt>Year</dt><dd>2026</dd>
+        <dt>My Role</dt><dd>Video Pipeline and Communication Software Development</dd>
       </dl>
-      <p>TODO: Project Overview.</p>
+      <p>I developed a custom video client for the 2026 RoboMaster season, receiving official H.264 video over UDP and a low-bitrate AV1 stream via MQTT from the 120 kbps custom data channel. A teammate developed the AV1 encoder. My work covered MQTT reception, FFmpeg-based decoding, packet fragmentation and reassembly, and embedded forwarding to the video link. Testing exposed keyframe loss and decoding overhead as remaining obstacles to reliable continuous playback.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
-        <li>TODO</li>
+        <li>FFmpeg</li>
+        <li>H.264 / AV1</li>
+        <li>UDP</li>
+        <li>MQTT</li>
+        <li>Packet Framing</li>
       </ul>
-      -->
     </div>
   </div>
   <details class="experience-entry__details">
     <summary>Technical Details</summary>
 <div class="experience-entry__details-content" markdown="1">
 
-<!-- Optional sections: System Architecture, Hardware, Software, Algorithms,
-Control, Mechanical Design, System Integration, Testing and Results,
-Additional Images / Videos. Add verified content with ### headings here. -->
+### Video Reception and Decoding
+
+I wrote code to receive the official UDP video feed, parse its RoboMaster packet format, and pass the extracted H.264 stream to FFmpeg for hardware decoding. A teammate developed the FFmpeg/SVT-AV1 encoder for the 120 kbps custom data channel. I implemented decoding on the receiving side and connected it to the packet reassembly logic.
+
+### MQTT Transport and Embedded Integration
+
+I integrated MQTT reception for the 120 kbps custom data channel and routed incoming message payloads into the video reassembly pipeline. With guidance from a teammate, I contributed to the framing format and implemented fragmentation and reassembly for variable-length codec packets carried in 300-byte messages. The format uses message types, sequence numbers, and fragment-length markers to track packet boundaries with limited overhead. I also wrote the embedded forwarding code connecting the onboard computer to the video link.
+
+I implemented and tested a buffered retransmission mechanism with fragment tracking for the MQTT video path. It provided little improvement in testing, so I left it out of the competition version.
+
+### Testing and Debugging
+
+I tested the full video path, from encoding and transport to reassembly and decoding, and investigated playback stalls caused by lost AV1 keyframe fragments. I also examined the latency added by CPU-only AV1 decoding on the available computer. Latency varied between tests, and the lowest observed delay could not be reproduced consistently.
+
+I compared official-feed playback against the official client and observed approximately 150–200 ms of additional delay. These tests helped identify the remaining transport and decoding bottlenecks. Reliable playback of the custom video stream was not fully resolved.
 
 </div>
   </details>
@@ -146,19 +217,18 @@ Additional Images / Videos. Add verified content with ### headings here. -->
     <div class="experience-entry__body">
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2025</dd>
-        <dt>Team</dt><dd>HKUST RoboMaster Team ENTERPRIZE</dd>
-        <dt>My Role</dt><dd>Gimbal Embedded Development and Robot Tuning</dd>
+        <dt>My Role</dt><dd>Gimbal Firmware Development and Robot Tuning</dd>
       </dl>
-      <p>During the 2025 RoboMaster season, I worked on embedded control and tuning for two HKUST ENTERPRIZE infantry robots: one competed in the University League (RM25UL), and the other in the University Championship (RM25UC). My main development responsibility was the gimbal firmware, covering aiming control, firing coordination, and integration with the onboard vision computer. I also worked on robot tuning and troubleshooting, and maintained and extended the team's existing chassis power-control system (see <a href="#power-control-system">below</a>). This work involved translating operator and vision commands into coordinated robot behavior, testing the system on hardware, and resolving faults during preparation for competition.</p>
+      <p>During the 2025 RoboMaster season, I worked on embedded control and tuning for two HKUST ENTERPRIZE infantry robots: one competed in the University League (RM25UL), and the other in the University Championship (RM25UC). My main development responsibility was the gimbal firmware, covering aiming control, firing coordination, and integration with the onboard vision computer. Alongside robot tuning and troubleshooting, I maintained and extended the team's existing chassis power-control system (see <a href="#power-control-system">below</a>). This work involved translating operator and vision commands into coordinated robot behavior, testing the system on hardware, and resolving faults during preparation for competition.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
         <li>STM32G4</li>
         <li>FreeRTOS</li>
-        <li>PID</li>
-        <li>Cascaded PID</li>
-        <li>CAN/FDCAN</li>
+        <li>PID and Cascaded PID</li>
+        <li>Gravity and Friction Compensation</li>
+        <li>CAN / FDCAN</li>
         <li>UART</li>
-        <li>IMU Fusion</li>
+        <li>IMU Sensor Fusion</li>
         <li>FSM</li>
       </ul>
     </div>
@@ -169,19 +239,19 @@ Additional Images / Videos. Add verified content with ### headings here. -->
 
 ### Platform and Embedded Architecture
 
-The swerve-drive infantry robot used independent suspension, central ammunition feeding, and a two-axis gimbal. Two STM32G473 controllers ran FreeRTOS, separating gimbal and chassis tasks. They exchanged the same messages over RS-485/Modbus and FDCAN at 1 kHz, providing redundant communication paths. Drawing on TCP's handshake and acknowledgment mechanisms, I designed a flag-based protocol for one-shot commands. The receiver held its acknowledgment until the sender confirmed it, allowing the exchange to tolerate packet loss while preventing missed or duplicate command execution.
+The swerve-drive infantry robot used independent suspension, central ammunition feeding, and a two-axis gimbal. Two STM32G473 controllers running FreeRTOS handled gimbal and chassis tasks separately. They exchanged identical messages over Modbus on RS-485 and FDCAN at 1 kHz for redundancy. The chassis firmware handled steering and wheel commands, power limits, feeding, and operator status displays. Feed-motor control used cascaded PID, jam detection, and a brief reverse motion for recovery.
+
+Drawing on TCP's handshake and acknowledgment mechanisms, I designed a flag-based protocol for one-shot commands. The receiver held its acknowledgment until the sender confirmed it, allowing the exchange to tolerate packet loss while preventing missed or duplicate command execution.
 
 ### Gimbal and Firing Control
 
-My main responsibility was gimbal embedded development. The firmware combined remote-control and referee video-link inputs, then selected manual or vision-generated aiming commands. PID control, friction compensation, and pitch-axis gravity compensation produced the motor commands. Persistent stalls triggered a brief reverse movement to help recover.
+I was primarily responsible for the gimbal firmware. It combined commands from the remote controller and referee video link, then selected manual or vision-generated aiming commands. PID control, friction compensation, and pitch-axis gravity compensation produced the motor commands. If a stall persisted, the controller briefly reversed the affected motor to help it recover.
 
-Firing control coordinated the friction wheels, ammunition-feed position commands, vision fire requests, and the available heat budget. Here, heat is a virtual barrel-heat value tracked by the referee system and constrained by competition rules. After testing revealed occasional heat-estimation errors, I revised the logic to use referee-system shot feedback and added handling for missing packets to improve reliability and keep firing within the heat limit.
+Firing control coordinated the friction wheels, ammunition-feed position commands, vision-based fire requests, and the available heat budget. Heat is a virtual barrel-heat value tracked by the referee system and limited by competition rules. After testing revealed heat-estimation errors, I revised the heat calculation to use shot feedback from the referee system and added handling for missing feedback packets.
 
 ### Integration and Competition Tuning
 
-I conducted on-robot testing, tuning, and debugging for two infantry robots used in RM25UL and RM25UC. This included testing aiming, firing, and chassis behavior, locating faults, and fixing issues found during integration. I worked with the vision, hardware, and mechanical teams on joint testing and independently diagnosed and repaired minor hardware faults during competition preparation.
-
-At the system level, the chassis firmware handled steering and wheel commands, power limits, feeding, and operator status displays. Feed-motor control used cascaded PID with jam detection and a small reverse action for recovery. 
+I tested, tuned, and debugged two infantry robots for RM25UL and RM25UC. I checked aiming, firing, and chassis behavior on hardware, diagnosed integration faults, and conducted joint tests with the vision, hardware, and mechanical teams. I also independently diagnosed and repaired minor hardware faults during competition preparation.
 
 </div>
   </details>
@@ -194,10 +264,9 @@ At the system level, the chassis firmware handled steering and wheel commands, p
     <div class="experience-entry__body">
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2025</dd>
-        <dt>Team</dt><dd>HKUST RoboMaster Team ENTERPRIZE</dd>
         <dt>My Role</dt><dd>Power Control Development and Maintenance</dd>
       </dl>
-      <p>Building on the team's RM2024 power-control module, I adapted and extended the system for the 2025 season while taking responsibility for its ongoing maintenance. The work covered shared support for different chassis and motor types, updated model fitting, and a supercapacitor-only operating mode. I also maintained the working knowledge needed to diagnose and repair faults within the current team, reducing reliance on the original developers for competition support.</p>
+      <p>Building on the team's RM2024 power-control module, I adapted and extended the system for the 2025 season. I unified support for different chassis and motor types, revised model fitting, and added a supercapacitor-only mode. I also maintained and troubleshot the module so the current team could diagnose and repair faults without relying on the original developers.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
         <li>OOP</li>
@@ -214,13 +283,13 @@ At the system level, the chassis firmware handled steering and wheel commands, p
 
 ### Development on the RM2024 Foundation
 
-The inherited implementation used motor power estimation, recursive least squares (RLS), power allocation, and an energy feedback loop. My 2025 work unified the separate chassis-specific implementations around a shared manager and motor groups using an object-oriented design. Each group stored its own motor model and allocation logic, allowing different motor types to be handled separately.
+The inherited implementation used motor power estimation, recursive least squares (RLS), power allocation, and an energy feedback loop. I unified the separate chassis-specific implementations around a shared manager and motor groups using an object-oriented design. Each group encapsulated its motor-specific power model and allocation logic, allowing different motor types to be handled separately.
 
-I revised the power model and adapted RLS to fit multiple groups. I also added a supercapacitor-only mode for the season's wireless charging setup. Regenerative braking was investigated and an API was prepared, but it was not enabled in competition.
+I revised the power model and adapted RLS to estimate model parameters for multiple motor groups. I also added a supercapacitor-only mode for the season's wireless charging setup. I analyzed regenerative braking and added an API, but this feature was not enabled in competition.
 
 ### Maintenance and Team Support
 
-Alongside development, I maintained and updated the module so faults could be diagnosed and repaired by the current team without depending on the original developers returning to troubleshoot.
+Alongside feature development, I maintained and updated the module and handled fault diagnosis so problems could be resolved within the current team without relying on the original developers for troubleshooting.
 
 [Original RM2024 implementation by HKUST ENTERPRIZE](https://github.com/hkustenterprize/RM2024-PowerModule)
 

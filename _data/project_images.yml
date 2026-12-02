@@ -8,7 +8,7 @@ pm25_2017:
 
 guided_dart:
   - src: /images/projects/guided-dart/mechanical-design.jpg
-    alt: Guided dart prototype (left) and mechanical CAD model (right)
+    alt: Second mechanical iteration of the guided dart, with the prototype (left) and CAD model (right)
   - src: /images/projects/guided-dart/hardware-gen2-assembly.jpg
     alt: Assembled second-generation guided dart electronics and camera
   - src: /images/projects/guided-dart/hardware-gen2-board-1.jpg
