@@ -19,6 +19,8 @@ guided_dart:
     alt: Two sides of the first-generation guided dart electronics
   - src: /images/projects/guided-dart/camera-test.jpg
     alt: Guided dart camera test setup with a color chart
+  - src: /images/projects/guided-dart/detection.png
+    alt: Guided dart target detection preview with a bounding box and target center
 
 rm26_dart:
   - src: /images/projects/rm26-dart/system-overview.jpg
