@@ -5,14 +5,37 @@
   var preview;
   var previewImage;
   var previewCaption;
+  var loader;
+  var loadingText;
+  var progress;
+  var progressFill;
   var returnFocus;
   var previousOverflow;
+  var request;
+  var objectUrl;
+  var loadId = 0;
+
+  function cancelLoad() {
+    loadId += 1;
+    if (request) { request.abort(); request = null; }
+    previewImage.removeAttribute('src');
+    if (objectUrl) { URL.revokeObjectURL(objectUrl); objectUrl = null; }
+  }
+
+  function setProgress(percent) {
+    progress.hidden = percent === null;
+    if (percent !== null) {
+      progress.setAttribute('aria-valuenow', percent);
+      progressFill.style.width = percent + '%';
+    }
+    loadingText.textContent = percent === null ? 'Loading…' : 'Loading… ' + percent + '%';
+  }
 
   function openPreview(slide) {
     if (!preview) {
       preview = document.createElement('dialog');
       preview.className = 'project-lightbox';
-      preview.setAttribute('aria-label', 'Project image preview');
+      preview.setAttribute('aria-label', 'Image preview');
 
       var close = document.createElement('button');
       close.type = 'button';
@@ -20,29 +43,120 @@
       close.textContent = 'Close';
       close.addEventListener('click', function () { preview.close(); });
       previewImage = document.createElement('img');
+      previewImage.draggable = false;
       previewCaption = document.createElement('p');
-      preview.append(close, previewImage, previewCaption);
+      loader = document.createElement('div');
+      loader.className = 'project-lightbox__loading';
+      var spinner = document.createElement('span');
+      spinner.className = 'project-lightbox__spinner';
+      spinner.setAttribute('aria-hidden', 'true');
+      loadingText = document.createElement('span');
+      loadingText.setAttribute('role', 'status');
+      progress = document.createElement('div');
+      progress.className = 'project-lightbox__progress';
+      progress.setAttribute('role', 'progressbar');
+      progress.setAttribute('aria-label', 'Image download');
+      progress.setAttribute('aria-valuemin', '0');
+      progress.setAttribute('aria-valuemax', '100');
+      progressFill = document.createElement('span');
+      progress.appendChild(progressFill);
+      loader.append(spinner, loadingText, progress);
+      preview.append(close, loader, previewImage, previewCaption);
       document.body.appendChild(preview);
 
       preview.addEventListener('click', function (event) {
         if (event.target === preview) preview.close();
       });
       preview.addEventListener('close', function () {
+        cancelLoad();
         document.body.style.overflow = previousOverflow;
-        previewImage.removeAttribute('src');
         if (returnFocus && returnFocus.isConnected) returnFocus.focus({ preventScroll: true });
       });
     }
 
+    cancelLoad();
+    var id = loadId;
     var image = slide.querySelector('img');
     returnFocus = slide;
     previousOverflow = document.body.style.overflow;
-    previewImage.src = slide.dataset.full || image.src;
+    previewImage.hidden = true;
     previewImage.alt = image.alt;
     previewCaption.textContent = image.alt;
+    loader.hidden = false;
+    loader.classList.remove('is-error');
+    preview.setAttribute('aria-busy', 'true');
+    setProgress(null);
     preview.showModal();
     document.body.style.overflow = 'hidden';
+
+    function failed() {
+      if (id !== loadId) return;
+      preview.setAttribute('aria-busy', 'false');
+      loader.classList.add('is-error');
+      progress.hidden = true;
+      loadingText.textContent = 'Unable to load image. Please close and try again.';
+    }
+
+    var xhr = new XMLHttpRequest();
+    request = xhr;
+    xhr.open('GET', slide.dataset.full || image.src);
+    xhr.responseType = 'blob';
+    xhr.onprogress = function (event) {
+      if (id !== loadId) return;
+      setProgress(event.lengthComputable && event.total > 0
+        ? Math.min(100, Math.floor(event.loaded / event.total * 100)) : null);
+    };
+    xhr.onerror = failed;
+    xhr.onload = function () {
+      if (id !== loadId) return;
+      if (xhr.status < 200 || xhr.status >= 300) { failed(); return; }
+      setProgress(100);
+      loadingText.textContent = 'Preparing image… 100%';
+      objectUrl = URL.createObjectURL(xhr.response);
+      previewImage.src = objectUrl;
+      previewImage.decode().then(function () {
+        if (id !== loadId) return;
+        previewImage.hidden = false;
+        loader.hidden = true;
+        preview.setAttribute('aria-busy', 'false');
+      }).catch(failed);
+    };
+    xhr.send();
   }
+
+  // Discourage common image-saving gestures without interfering with text copying.
+  function imageTarget(target) {
+    return target.closest('img, .photo-albums__cover, [data-image-preview], [data-carousel-slide]');
+  }
+  document.addEventListener('contextmenu', function (event) {
+    if (imageTarget(event.target)) event.preventDefault();
+  });
+  document.addEventListener('dragstart', function (event) {
+    if (imageTarget(event.target)) event.preventDefault();
+  });
+  document.addEventListener('copy', function (event) {
+    var selection = window.getSelection();
+    if (selection && selection.rangeCount &&
+        selection.getRangeAt(0).cloneContents().querySelector('img')) event.preventDefault();
+  });
+
+  document.querySelectorAll('[data-photo-albums]').forEach(function (albums) {
+    var covers = Array.from(albums.querySelectorAll('[data-album-toggle]'));
+    covers.forEach(function (cover) {
+      cover.addEventListener('click', function () {
+        var expand = cover.getAttribute('aria-expanded') !== 'true';
+        covers.forEach(function (button) {
+          var selected = button === cover && expand;
+          button.setAttribute('aria-expanded', String(selected));
+          document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+        });
+      });
+    });
+  });
+
+  document.querySelectorAll('[data-image-preview]').forEach(function (item) {
+    item.addEventListener('click', function () { openPreview(item); });
+  });
 
   document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
     var slides = Array.from(carousel.querySelectorAll('[data-carousel-slide]'));
