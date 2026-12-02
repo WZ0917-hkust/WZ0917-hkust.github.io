@@ -405,7 +405,7 @@ Flight measurements in October–December 2016 covered heights of 0–30 m. Seve
 <article class="experience-entry">
   <h2 class="experience-entry__title">LLM-Driven Multimodal Closed-Loop Screw Assembly and Fault Recovery with a Six-Axis Robot Arm <span class="experience-entry__status">Ongoing</span></h2>
   <div class="experience-entry__layout">
-    <!-- Research Image / GIF / Video: add optional experience-entry__media here. -->
+    {% include image-carousel.html images=site.data.project_images.urop_screw label="Robotic screw assembly research images" %}
     <div class="experience-entry__body">
       <dl class="experience-entry__meta">
         <dt>Duration</dt><dd>Sep 2026 – Present</dd>

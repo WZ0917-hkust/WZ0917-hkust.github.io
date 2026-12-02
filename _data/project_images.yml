@@ -1,5 +1,14 @@
 # Add/reorder images here; paths are relative to the site root.
 # Optional full: path can point to a separate larger lightbox image.
+urop_screw:
+  - src: /images/projects/urop-screw/mechanical-comparison.jpg
+    alt: Screw assembly apparatus mounted on the robotic arm (left) and its CAD model (right)
+  - src: /images/projects/urop-screw/hardware-comparison.jpg
+    alt: Assembled circuit board (left) and PCB design model (right) for the screw assembly project
+  - src: /images/projects/urop-screw/operator-interface.png
+    full: /images/projects/urop-screw/operator-interface-full.png
+    alt: Operator interface showing robot controls, a 3D robot model, and two camera views
+
 pm25_2017:
   - src: /images/projects/pm25-2017/payload-wiring.jpg
     alt: Arduino UNO and sensor wiring for the PM2.5 collection payload
