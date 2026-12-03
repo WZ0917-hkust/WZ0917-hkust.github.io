@@ -29,7 +29,7 @@ I am open to research opportunities and collaborations in robotics. Feel free to
 # 📖 Education {#education}
 
 - *Spring 2027*, École Polytechnique Fédérale de Lausanne (EPFL), Incoming Exchange Student.
-- *Sep 2024 – Present*, Hong Kong University of Science and Technology (HKUST), BEng in Computer Engineering, Extended Major in Artificial Intelligence, Minor in Robotics. CGA: 3.88/4.3.
+- *Sep 2024 – Present*, Hong Kong University of Science and Technology (HKUST), BEng in Computer Engineering, Extended Major in Artificial Intelligence, Minor in Robotics. CGA: 3.886/4.3.
 - *Sep 2021 – Jun 2024*, The High School Affiliated to Renmin University of China (RDFZ).
 
 # 🛠️ Engineering Projects {#engineering-projects}
