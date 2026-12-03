@@ -1,4 +1,6 @@
 # Each collection has independent thumbnail/full-image lists.
+# Optional caption: a manually written lightbox caption; omit to show no caption.
+# alt remains the accessible image description and is not displayed as a caption.
 astronomy:
   - src: /images/photography/thumbs/meteor-sky.jpg
     full: /images/photography/full/meteor-sky.jpg

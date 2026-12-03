@@ -1,7 +1,7 @@
 {% if include.images and include.images.size > 0 %}
 <div class="photo-gallery" role="group" aria-label="{{ include.label | default: 'Photography gallery' | escape }}">
   {% for photo in include.images %}
-  <button class="photo-gallery__item" type="button" data-image-preview data-full="{{ photo.full | relative_url | escape }}" aria-label="View large photo: {{ photo.alt | escape }}" aria-haspopup="dialog">
+  <button class="photo-gallery__item" type="button" data-image-preview data-full="{{ photo.full | relative_url | escape }}" data-caption="{{ photo.caption | default: '' | escape }}" aria-label="View large photo: {{ photo.alt | escape }}" aria-haspopup="dialog">
     <img src="{{ photo.src | relative_url | escape }}" alt="{{ photo.alt | escape }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
   </button>
   {% endfor %}

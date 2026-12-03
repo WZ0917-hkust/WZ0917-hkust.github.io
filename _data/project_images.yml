@@ -2,11 +2,15 @@
 # Optional full: path can point to a separate larger lightbox image.
 urop_screw:
   - src: /images/projects/urop-screw/mechanical-comparison.jpg
+    blurred_src: /images/projects/urop-screw/blurred/mechanical-comparison.jpg
     alt: Screw assembly apparatus mounted on the robotic arm (left) and its CAD model (right)
   - src: /images/projects/urop-screw/hardware-comparison.jpg
+    blurred_src: /images/projects/urop-screw/blurred/hardware-comparison.jpg
     alt: Assembled circuit board (left) and PCB design model (right) for the screw assembly project
   - src: /images/projects/urop-screw/operator-interface.png
     full: /images/projects/urop-screw/operator-interface-full.png
+    blurred_src: /images/projects/urop-screw/blurred/operator-interface.jpg
+    blurred_full: /images/projects/urop-screw/blurred/operator-interface-full.jpg
     alt: Operator interface showing robot controls, a 3D robot model, and two camera views
 
 pm25_2017:
@@ -53,10 +57,10 @@ jumping_robot:
   - src: /images/projects/jumping-robot/side-view.jpg
     alt: Side view of the spring-powered jumping robot
   - src: /images/projects/jumping-robot/front-view.jpg
-    alt: Front view showing the jumping robot's sensors and electronics
-  - src: /images/projects/jumping-robot/electronics-view.jpg
-    alt: Rear view of the jumping robot's controller and wiring
-
+    alt: Bottom view showing the jumping robot's sensors and electronics
+  - src: /images/projects/jumping-robot/program-flowchart.png
+    alt: Program flowchart
+    
 rm25_infantry:
   - src: /images/projects/rm25-infantry/swerve-robots.jpg
     alt: Two swerve-drive infantry robots at the competition venue

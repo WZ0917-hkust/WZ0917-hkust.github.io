@@ -2,15 +2,31 @@
 Usage inside experience-entry__layout, before experience-entry__body:
 {% include image-carousel.html images=site.data.project_images.drone label="Drone project images" %}
 The image list accepts src, alt, and optional full (larger lightbox image).
+With blur=true, only blurred_src / optional blurred_full are rendered.
+If any blurred_src is missing, omit the carousel rather than expose originals.
 Omit the list or leave it empty to render no media column.
 {% endcomment %}
 {% if include.images and include.images.size > 0 %}
+{% assign media_ready = true %}
+{% if include.blur %}
+  {% for photo in include.images %}
+    {% unless photo.blurred_src %}{% assign media_ready = false %}{% endunless %}
+  {% endfor %}
+{% endif %}
+{% if media_ready %}
 <div class="experience-entry__media">
   <div class="project-carousel" data-carousel role="region" aria-roledescription="carousel" aria-label="{{ include.label | default: 'Project images' | escape }}">
     <div class="project-carousel__viewport">
       {% for photo in include.images %}
-      <button class="project-carousel__slide" type="button" data-carousel-slide data-full="{{ photo.full | default: photo.src | relative_url | escape }}" aria-label="Open image {{ forloop.index }} of {{ include.images.size }}: {{ photo.alt | escape }}" aria-haspopup="dialog"{% unless forloop.first %} hidden{% endunless %}>
-        <img src="{{ photo.src | relative_url | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" draggable="false">
+      {% if include.blur %}
+        {% assign image_src = photo.blurred_src %}
+        {% assign image_full = photo.blurred_full | default: photo.blurred_src %}
+      {% else %}
+        {% assign image_src = photo.src %}
+        {% assign image_full = photo.full | default: photo.src %}
+      {% endif %}
+      <button class="project-carousel__slide" type="button" data-carousel-slide data-full="{{ image_full | relative_url | escape }}" aria-label="Open image {{ forloop.index }} of {{ include.images.size }}: {{ photo.alt | escape }}" aria-haspopup="dialog"{% unless forloop.first %} hidden{% endunless %}>
+        <img src="{{ image_src | relative_url | escape }}" alt="{{ photo.alt | escape }}" loading="lazy" decoding="async" draggable="false">
       </button>
       {% endfor %}
       {% if include.images.size > 1 %}
@@ -27,4 +43,5 @@ Omit the list or leave it empty to render no media column.
     <noscript><p>Enable JavaScript to switch images and open the large preview.</p></noscript>
   </div>
 </div>
+{% endif %}
 {% endif %}

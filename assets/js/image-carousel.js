@@ -81,7 +81,10 @@
     previousOverflow = document.body.style.overflow;
     previewImage.hidden = true;
     previewImage.alt = image.alt;
-    previewCaption.textContent = image.alt;
+    // An explicit empty caption suppresses text; project slides retain their alt fallback.
+    var caption = slide.hasAttribute('data-caption') ? slide.dataset.caption.trim() : image.alt;
+    previewCaption.textContent = caption;
+    previewCaption.hidden = !caption;
     loader.hidden = false;
     loader.classList.remove('is-error');
     preview.setAttribute('aria-busy', 'true');
