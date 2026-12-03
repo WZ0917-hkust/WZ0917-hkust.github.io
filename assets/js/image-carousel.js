@@ -81,8 +81,8 @@
     previousOverflow = document.body.style.overflow;
     previewImage.hidden = true;
     previewImage.alt = image.alt;
-    // An explicit empty caption suppresses text; project slides retain their alt fallback.
-    var caption = slide.hasAttribute('data-caption') ? slide.dataset.caption.trim() : image.alt;
+    // Captions are opt-in; accessible alt text is never displayed as a caption.
+    var caption = (slide.dataset.caption || '').trim();
     previewCaption.textContent = caption;
     previewCaption.hidden = !caption;
     loader.hidden = false;
@@ -145,13 +145,36 @@
 
   document.querySelectorAll('[data-photo-albums]').forEach(function (albums) {
     var covers = Array.from(albums.querySelectorAll('[data-album-toggle]'));
+    var root = document.documentElement;
+    var originalAnchor = root.style.overflowAnchor;
+    var scrollFrame;
+    var restoreFrame;
     covers.forEach(function (cover) {
       cover.addEventListener('click', function () {
+        cancelAnimationFrame(scrollFrame);
+        cancelAnimationFrame(restoreFrame);
+        // Prevent layout changes from anchoring the viewport to the page footer.
+        root.style.overflowAnchor = 'none';
+        window.scrollTo({ top: window.scrollY, behavior: 'instant' });
         var expand = cover.getAttribute('aria-expanded') !== 'true';
         covers.forEach(function (button) {
           var selected = button === cover && expand;
           button.setAttribute('aria-expanded', String(selected));
           document.getElementById(button.getAttribute('aria-controls')).hidden = !selected;
+        });
+        scrollFrame = requestAnimationFrame(function () {
+          if (expand) {
+            var panel = document.getElementById(cover.getAttribute('aria-controls'));
+            var masthead = document.querySelector('.masthead');
+            var offset = (masthead ? masthead.getBoundingClientRect().height : 0) + 16;
+            window.scrollTo({
+              top: Math.max(0, window.scrollY + panel.getBoundingClientRect().top - offset),
+              behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+            });
+          }
+          restoreFrame = requestAnimationFrame(function () {
+            root.style.overflowAnchor = originalAnchor;
+          });
         });
       });
     });
