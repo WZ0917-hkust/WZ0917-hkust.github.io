@@ -53,7 +53,7 @@ attributes to details: each disclosure should start closed and remain independen
     <div class="experience-entry__body">
       <dl class="experience-entry__meta">
         <dt>Year</dt><dd>2026</dd>
-        <dt>My Role</dt><dd>Hardware, Embedded Software, and Vision Development</dd>
+        <dt>My Role</dt><dd>Mechanical, Hardware, Embedded Software, and Vision Development</dd>
       </dl>
       <p>I am developing a guided-dart prototype for future RoboMaster seasons, from the airframe and electronics to onboard sensing and vision. The design has evolved through mechanical and PCB revisions, with a dedicated microcontroller handling sensing and actuation alongside a Linux-based vision processor. I am also investigating flight control through aerodynamic modeling and simulation. Controller training and evaluation have been carried out in simulation; onboard deployment and flight validation are still pending.</p>
       <h3>Tech Stack</h3>
