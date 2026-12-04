@@ -96,7 +96,7 @@ To handle detection alongside high-frame-rate recording, I separated capture, de
 
 ### Mechanical and Hardware Iteration
 
-I designed and built two airframe versions. The first was entirely TPU, with cords linking the servos to the control surfaces. Its fins detached easily, and the linkages complicated disassembly. The second version uses direct servo linkages, TPU, carbon-fiber plates, and CNC-machined aluminum parts to improve impact resistance and access for repairs. The prototype and CAD model shown here are this second version.
+I designed two versions of the airframe in SolidWorks and built both prototypes. The first version was printed in TPU as a single assembly with print-in-place pivot joints. Cords linked the servos to the control surfaces, but the fins detached easily and the cord linkages complicated disassembly. The second version uses direct servo linkages and combines TPU, carbon-fiber plates, and CNC-machined aluminum parts to improve impact resistance and overall rigidity while making repairs easier.. The prototype and CAD model show this second version.
 
 Across three PCB generations, I explored different vision solutions, from OpenMV to a bare-metal STM32H7 implementation and then to the RV1106. The power-switching design evolved from a simple on/off switch to a power-latching circuit, and finally to power latching with independently switchable power domains. I also tried different power-distribution methods, IMUs, and servos, and tested and debugged each board revision. Battery indication and low-battery shutdown were implemented with visual and audible notifications.
 
