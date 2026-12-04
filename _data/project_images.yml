@@ -68,5 +68,5 @@ rm25_infantry:
     alt: Infantry robot with illuminated armor panels on stage
   - src: /images/projects/rm25-infantry/mecanum-front-view.jpg
     alt: Front view of a mecanum-wheel infantry robot at the competition venue
-  - src: /images/projects/rm25-infantry/mecanum-side-view.jpg
+  - src: /images/projects/rm25-infantry/mecanum-side-view-cropped.jpg
     alt: Side view of the mecanum-wheel infantry robot and its gimbal
