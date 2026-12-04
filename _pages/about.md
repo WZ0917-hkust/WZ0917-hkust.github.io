@@ -98,7 +98,7 @@ To handle detection alongside high-frame-rate recording, I separated capture, de
 
 I designed and built two airframe versions. The first was entirely TPU, with cords linking the servos to the control surfaces. Its fins detached easily, and the linkages complicated disassembly. The second version uses direct servo linkages, TPU, carbon-fiber plates, and CNC-machined aluminum parts to improve impact resistance and access for repairs. The prototype and CAD model shown here are this second version.
 
-Across three PCB generations, I selected different buck regulators, revised the IMU selection, and replaced serial-controlled servos with PWM servos, testing and debugging each board revision. Earlier boards used a single power switch or cascaded power-good and enable signals to sequence the supplies. The latest generation introduced independently switchable power domains, allowing unused subsystems to be powered off. I also implemented button-controlled power latching, battery indication, and low-battery shutdown.
+Across three PCB generations, I explored different vision solutions, from OpenMV to a bare-metal STM32H7 implementation and then to the RV1106. The power-switching design evolved from a simple on/off switch to a power-latching circuit, and finally to power latching with independently switchable power domains. I also tried different power-distribution methods, IMUs, and servos, and tested and debugged each board revision. Battery indication and low-battery shutdown were implemented with visual and audible notifications.
 
 ### Sensing and Embedded Control
 
