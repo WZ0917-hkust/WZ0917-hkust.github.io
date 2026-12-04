@@ -34,6 +34,19 @@ I am open to research opportunities and collaborations in robotics. Feel free to
 
 # 🛠️ Engineering Projects {#engineering-projects}
 
+<details>
+<summary><strong><i class="fas fa-info-circle" aria-hidden="true"></i> About RoboMaster</strong></summary>
+
+<p><a href="https://www.robomaster.com/">RoboMaster</a> is a university robotics competition initiated by DJI, in which student teams independently design, build, and operate multiple types of robots to compete in real-time, team-based matches. Different robots have specialized roles, including infantry, engineering, aerial, autonomous sentry, and dart systems. Teams must coordinate their robots to complete tactical objectives and attack or defend their bases.</p>
+
+<p>The competition combines manual operation with autonomous robotic functions and involves a wide range of engineering disciplines, including mechanical design, electronics, embedded systems, computer vision, automatic control, autonomous navigation, and communication systems. Each season involves a complete engineering development cycle, from initial design and prototyping to system integration, field testing, iterative refinement, and competition operation.</p>
+
+<p>I have been a member of <a href="https://www.hkustenterprize.com/">HKUST ENTERPRIZE</a>, the university's RoboMaster team, since the RoboMaster 2025 season. The following projects represent some of my contributions to the team over the past two years.</p>
+
+<p><small>Both linked websites are in Chinese.</small></p>
+
+</details>
+
 <!--
 Copy an entire experience-entry article to add a project. Fill only verified content.
 Keep the experience-entry__title directly inside the article, above the media/body layout.
@@ -118,7 +131,7 @@ This work has included experiments with differentiable physics and GPU computati
         <dt>Year</dt><dd>2026</dd>
         <dt>My Role</dt><dd>Project Lead and Developer (Embedded Software and Vision)</dd>
       </dl>
-      <p>I led development of a spring-powered dart launcher for the 2026 RoboMaster season, focusing on embedded software and vision integration. My work covered the launch sequence, calibration, per-dart tuning, and operator tools. Outdoor testing was a substantial part of the project: I worked with the mechanical team to trace feeding failures, inconsistent launch behavior, and the effects of spring hysteresis, then revised the control sequence and supported mechanical adjustments.</p>
+      <p>I was involved in the development of a spring-powered dart launcher for the 2026 RoboMaster season, focusing on embedded software and vision integration. My work covered the launch sequence, calibration, per-dart tuning, and operator tools. Outdoor testing was a substantial part of the project: I worked with the mechanical team to trace feeding failures, inconsistent launch behavior, and the effects of spring hysteresis, then revised the control sequence and supported mechanical adjustments.</p>
       <h3>Tech Stack</h3>
       <ul class="experience-entry__tags" aria-label="Tech Stack">
         <li>STM32G4</li>
