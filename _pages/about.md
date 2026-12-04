@@ -43,7 +43,7 @@ I am open to research opportunities and collaborations in robotics. Feel free to
 
 <p>I have been a member of <a href="https://www.hkustenterprize.com/">HKUST ENTERPRIZE</a>, the university's RoboMaster team, since the RoboMaster 2025 season. The following projects represent some of my contributions to the team over the past two years.</p>
 
-<p><small>Both linked websites are in Chinese.</small></p>
+<p><em>Note: Both linked websites are in Chinese.</em></p>
 
 </details>
 
@@ -104,11 +104,9 @@ Across three PCB generations, I explored different vision solutions, from OpenMV
 
 The STM32G4 handles sensing and actuation separately from vision processing. I implemented interrupt-driven IMU sampling at 7.68 kHz, using sensor timestamps when integrating angular rate, and ran an error-state Kalman filter at 960 Hz to fit the processing budget. I tested the existing FusionAHRS implementation, which also performed well.
 
-A logger starts automatically when acceleration-based launch detection triggers, giving flight records a consistent starting point. Under FreeRTOS, I profiled the combined load of attitude estimation and flash logging; circular DMA handles the WS2812 status LEDs without generating their waveform in software.
-
 ### Flight Data and Reconstruction
 
-To examine what happened during a launch, I built a NOR flash logger for timestamped IMU samples, servo commands, and attitude estimates. A circular buffer separates data collection from a 10 Hz task that writes CRC16-protected frames in page-sized chunks. Sector headers identify flight sessions and track erase counts.
+To examine what happened during a launch, I built a NOR flash logger for timestamped IMU samples, servo commands, and attitude estimates. A circular buffer separates data collection from a 10 Hz task that writes CRC16-protected frames in page-sized chunks. Sector headers identify flight sessions and track erase counts. Recording starts automatically when acceleration-based launch detection triggers, giving each flight record a consistent starting point.
 
 I wrote desktop tools to retrieve logs via SEGGER RTT over a J-Link debug connection, check their integrity, and reconstruct flight motion for comparison with video. During retrieval, a host heartbeat keeps the QSPI flash in read-only, memory-mapped mode; the firmware resumes normal operation after disconnection.
 
